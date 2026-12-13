@@ -10,7 +10,9 @@ void StartInputScript();  // input_script.cpp
 class SleepingDogsApp : public rex::app::TitleApp {
  public:
   SleepingDogsApp() : TitleApp("sleepingdogs", kPPCImageConfig) {
-    sleepingdogs::PreferSynchronousShaderCompilation();
+    // SLEEPINGDOGS_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("SLEEPINGDOGS_BACKGROUND_SHADERS");
+    sleepingdogs::ConfigureShaders(background ? *background == '1' : sleepingdogs::kBackgroundByDefault);
   }
 
  protected:
